@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦想旅程 - 探索世界的美好</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span>梦想旅程</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#destinations">目的地</a></li>
+                <li><a href="#itinerary">行程规划</a></li>
+                <li><a href="#booking">预订</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页英雄区 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">探索世界的美好</h1>
+            <p class="fade-in delay-1">让每一次旅行都成为难忘的回忆</p>
+            <div class="hero-buttons fade-in delay-2">
+                <a href="#destinations" class="btn btn-primary">开始探索</a>
+                <a href="#booking" class="btn btn-secondary">立即预订</a>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- 热门目的地 -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <h2 class="section-title">热门目的地</h2>
+            <p class="section-subtitle">精选全球最美旅行胜地</p>
+            
+            <div class="destinations-grid">
+                <div class="destination-card" data-destination="maldives">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600" alt="马尔代夫">
+                        <div class="card-badge">热门</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>马尔代夫</h3>
+                        <p>印度洋上的珍珠，享受碧海蓝天的完美度假体验</p>
+                        <div class="card-footer">
+                            <span class="price">¥8,999<span>/人起</span></span>
+                            <button class="btn-view" onclick="showDestinationDetail('maldives')">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card" data-destination="switzerland">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=600" alt="瑞士">
+                        <div class="card-badge">推荐</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>瑞士阿尔卑斯</h3>
+                        <p>雪山、湖泊与童话小镇，欧洲最美的自然风光</p>
+                        <div class="card-footer">
+                            <span class="price">¥12,599<span>/人起</span></span>
+                            <button class="btn-view" onclick="showDestinationDetail('switzerland')">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card" data-destination="japan">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600" alt="日本">
+                    </div>
+                    <div class="card-content">
+                        <h3>日本京都</h3>
+                        <p>千年古都，体验传统日式文化与樱花之美</p>
+                        <div class="card-footer">
+                            <span class="price">¥5,999<span>/人起</span></span>
+                            <button class="btn-view" onclick="showDestinationDetail('japan')">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card" data-destination="iceland">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=600" alt="冰岛">
+                        <div class="card-badge">探险</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>冰岛</h3>
+                        <p>极光、冰川与火山，探索地球最壮观的自然奇观</p>
+                        <div class="card-footer">
+                            <span class="price">¥15,999<span>/人起</span></span>
+                            <button class="btn-view" onclick="showDestinationDetail('iceland')">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card" data-destination="bali">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600" alt="巴厘岛">
+                    </div>
+                    <div class="card-content">
+                        <h3>巴厘岛</h3>
+                        <p>印尼度假天堂，享受阳光沙滩与独特文化</p>
+                        <div class="card-footer">
+                            <span class="price">¥4,599<span>/人起</span></span>
+                            <button class="btn-view" onclick="showDestinationDetail('bali')">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card" data-destination="newzealand">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600" alt="新西兰">
+                        <div class="card-badge">自然</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>新西兰</h3>
+                        <p>中土世界，壮丽的山川湖泊与纯净的自然环境</p>
+                        <div class="card-footer">
+                            <span class="price">¥13,999<span>/人起</span></span>
+                            <button class="btn-view" onclick="showDestinationDetail('newzealand')">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行程规划 -->
+    <section id="itinerary" class="itinerary">
+        <div class="container">
+            <h2 class="section-title">智能行程规划</h2>
+            <p class="section-subtitle">定制您的专属旅行计划</p>
+
+            <div class="itinerary-builder">
+                <div class="itinerary-form">
+                    <h3>创建新行程</h3>
+                    <form id="itineraryForm">
+                        <div class="form-group">
+                            <label>目的地</label>
+                            <select id="itineraryDestination" required>
+                                <option value="">选择目的地</option>
+                                <option value="maldives">马尔代夫</option>
+                                <option value="switzerland">瑞士阿尔卑斯</option>
+                                <option value="japan">日本京都</option>
+                                <option value="iceland">冰岛</option>
+                                <option value="bali">巴厘岛</option>
+                                <option value="newzealand">新西兰</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>出发日期</label>
+                                <input type="date" id="startDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>天数</label>
+                                <input type="number" id="duration" min="1" max="30" value="5" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>旅行人数</label>
+                            <input type="number" id="travelers" min="1" max="20" value="2" required>
+                        </div>
+                        <div class="form-group">
+                            <label>旅行风格</label>
+                            <div class="style-options">
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="relax" checked>
+                                    <span>休闲度假</span>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="adventure">
+                                    <span>探险之旅</span>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="culture">
+                                    <span>文化体验</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">生成行程</button>
+                    </form>
+                </div>
+
+                <div class="itinerary-result" id="itineraryResult">
+                    <div class="empty-state">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>填写左侧表单生成您的专属行程</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 已保存的行程 -->
+            <div class="saved-itineraries">
+                <h3>我的行程</h3>
+                <div id="savedItinerariesList" class="itineraries-list">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预订功能 -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title">立即预订</h2>
+            <p class="section-subtitle">开启您的梦想之旅</p>
+
+            <div class="booking-container">
+                <div class="booking-form-wrapper">
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-map-marker-alt"></i> 选择目的地</h3>
+                            <div class="destination-select">
+                                <select id="bookingDestination" required>
+                                    <option value="">请选择目的地</option>
+                                    <option value="maldives" data-price="8999">马尔代夫 - ¥8,999/人</option>
+                                    <option value="switzerland" data-price="12599">瑞士阿尔卑斯 - ¥12,599/人</option>
+                                    <option value="japan" data-price="5999">日本京都 - ¥5,999/人</option>
+                                    <option value="iceland" data-price="15999">冰岛 - ¥15,999/人</option>
+                                    <option value="bali" data-price="4599">巴厘岛 - ¥4,599/人</option>
+                                    <option value="newzealand" data-price="13999">新西兰 - ¥13,999/人</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-user"></i> 联系人信息</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>姓名 *</label>
+                                    <input type="text" id="contactName" placeholder="请输入姓名" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>电话 *</label>
+                                    <input type="tel" id="contactPhone" placeholder="请输入手机号" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>邮箱 *</label>
+                                <input type="email" id="contactEmail" placeholder="请输入邮箱" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-calendar-alt"></i> 行程信息</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>出发日期 *</label>
+                                    <input type="date" id="bookingDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>出行人数 *</label>
+                                    <input type="number" id="bookingTravelers" min="1" max="20" value="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>特殊需求</label>
+                                <textarea id="specialRequests" rows="3" placeholder="如有特殊需求请在此说明（饮食要求、住宿偏好等）"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full btn-large">
+                            <i class="fas fa-paper-plane"></i> 提交预订
+                        </button>
+                    </form>
+                </div>
+
+                <div class="booking-summary">
+                    <div class="summary-card">
+                        <h3>预订摘要</h3>
+                        <div class="summary-content" id="bookingSummary">
+                            <div class="summary-empty">
+                                <i class="fas fa-receipt"></i>
+                                <p>请填写预订信息查看价格</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-plane-departure"></i>
+                        <span>梦想旅程</span>
+                    </div>
+                    <p>让每一次旅行都成为难忘的回忆</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#destinations">目的地</a></li>
+                        <li><a href="#itinerary">行程规划</a></li>
+                        <li><a href="#booking">预订</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-phone"></i> 400-888-9999</p>
+                    <p><i class="fas fa-envelope"></i> info@dreamjourney.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 梦想旅程. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 目的地详情弹窗 -->
+    <div id="destinationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- 预订成功弹窗 -->
+    <div id="successModal" class="modal success-modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>预订成功！</h2>
+            <p>感谢您的预订，我们的客服将在24小时内与您联系。</p>
+            <p class="booking-reference">预订编号: <span id="bookingRef"></span></p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">确定</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
